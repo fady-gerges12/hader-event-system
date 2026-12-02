@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاضر | لوحة تحكم الإدارة</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">ح</span>
+        <span>
+          <strong class="brand-title">حاضر</strong>
+          <span class="brand-subtitle">لوحة تحكم الإدارة</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="/" class="nav-link">الفعاليات القادمة</a>
+        <a href="/admin.html" class="nav-link active">لوحة الإدارة</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-header">
+      <h1 class="section-title">إدارة الفعاليات</h1>
+      <button type="button" id="open-create-btn" class="btn btn-primary">
+        + إضافة فعالية جديدة
+      </button>
+    </div>
+
+    <div id="dashboard-alert" class="alert hidden" role="alert"></div>
+    <div id="admin-events-container" class="loading-state">جاري تحميل لوحة التحكم...</div>
+  </main>
+
+  <!-- Create / Edit Event Modal -->
+  <div id="event-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="event-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="event-modal-title" class="modal-title">إضافة فعالية جديدة</h2>
+        <button type="button" id="close-event-modal" class="btn btn-secondary btn-sm">إغلاق</button>
+      </div>
+
+      <div id="event-form-alert" class="alert hidden" role="alert"></div>
+
+      <form id="event-form" novalidate>
+        <input type="hidden" id="event-id" />
+
+        <div class="form-group">
+          <label for="ev-name" class="form-label">اسم الفعالية</label>
+          <input type="text" id="ev-name" class="form-control" required />
+        </div>
+
+        <div class="form-group">
+          <label for="ev-description" class="form-label">وصف الفعالية</label>
+          <textarea id="ev-description" class="form-control" required></textarea>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="ev-date" class="form-label">التاريخ والوقت</label>
+            <input type="datetime-local" id="ev-date" class="form-control" dir="ltr" required />
+          </div>
+
+          <div class="form-group">
+            <label for="ev-capacity" class="form-label">السعة القصوى</label>
+            <input type="number" id="ev-capacity" class="form-control" min="1" step="1" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="ev-location" class="form-label">الموقع</label>
+          <input type="text" id="ev-location" class="form-control" required />
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancel-event-modal" class="btn btn-secondary">إلغاء</button>
+          <button type="submit" id="save-event-btn" class="btn btn-primary">حفظ الفعالية</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Attendees Modal -->
+  <div id="attendees-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="attendees-modal-title">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h2 id="attendees-modal-title" class="modal-title">المسجلون في الفعالية</h2>
+        <button type="button" id="close-attendees-modal" class="btn btn-secondary btn-sm">إغلاق</button>
+      </div>
+      <div id="attendees-alert" class="alert hidden" role="alert"></div>
+      <div id="attendees-body" class="loading-state">جاري تحميل المسجلين...</div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal" style="max-width: 460px;">
+      <div class="modal-header">
+        <h2 id="delete-modal-title" class="modal-title">تأكيد حذف الفعالية</h2>
+        <button type="button" id="close-delete-modal" class="btn btn-secondary btn-sm">إغلاق</button>
+      </div>
+      <p id="delete-confirm-text" style="margin: 0;"></p>
+      <div class="modal-footer">
+        <button type="button" id="cancel-delete-btn" class="btn btn-secondary">إلغاء</button>
+        <button type="button" id="confirm-delete-btn" class="btn btn-danger">تأكيد الحذف</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">منصة حاضر لإدارة الفعاليات &copy; 2026</div>
+  </footer>
+
+  <script src="/js/utils.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

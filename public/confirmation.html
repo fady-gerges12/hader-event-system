@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاضر | تأكيد التسجيل</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">ح</span>
+        <span>
+          <strong class="brand-title">حاضر</strong>
+          <span class="brand-subtitle">منصة إدارة الفعاليات والتسجيل</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="/" class="nav-link">الفعاليات القادمة</a>
+        <a href="/admin-login.html" class="nav-link">لوحة الإدارة</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="confirmation-card" class="card confirmation-card hidden">
+      <div class="confirmation-icon">&#10003;</div>
+      <h1 style="margin: 0 0 0.5rem;">تم تسجيلك بنجاح!</h1>
+      <p style="margin: 0; color: var(--text-muted);">احتفظ بكود التسجيل التالي لإبرازه عند الحضور.</p>
+
+      <div class="code-box">
+        <span class="code-label">كود التسجيل الخاص بك</span>
+        <strong id="reg-code" class="code-value"></strong>
+      </div>
+
+      <div class="summary-list">
+        <div class="summary-item">
+          <span class="meta-label">الفعالية:</span>
+          <span id="conf-event-name"></span>
+        </div>
+        <div class="summary-item">
+          <span class="meta-label">الاسم الكامل:</span>
+          <span id="conf-full-name"></span>
+        </div>
+        <div class="summary-item">
+          <span class="meta-label">البريد الإلكتروني:</span>
+          <span id="conf-email" class="ltr-text"></span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+        <button type="button" id="copy-code-btn" class="btn btn-secondary">نسخ كود التسجيل</button>
+        <a href="/" class="btn btn-primary">العودة إلى الفعاليات</a>
+      </div>
+      <p id="copy-feedback" class="hidden" style="color: var(--success); margin-top: 0.75rem; font-weight: 700;">
+        تم نسخ الكود بنجاح
+      </p>
+    </section>
+
+    <section id="no-confirmation" class="empty-state hidden">
+      <h3>لا توجد بيانات تأكيد حالية</h3>
+      <p>يمكنك تصفح الفعاليات المتاحة والتسجيل في الفعالية المناسبة لك.</p>
+      <a href="/" class="btn btn-primary" style="margin-top: 0.75rem;">استعراض الفعاليات</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">منصة حاضر لإدارة الفعاليات &copy; 2026</div>
+  </footer>
+
+  <script src="/js/confirmation.js"></script>
+</body>
+</html>

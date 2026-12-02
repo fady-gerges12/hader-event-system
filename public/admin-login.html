@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاضر | دخول الإدارة</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">ح</span>
+        <span>
+          <strong class="brand-title">حاضر</strong>
+          <span class="brand-subtitle">منصة إدارة الفعاليات والتسجيل</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="/" class="nav-link">الفعاليات القادمة</a>
+        <a href="/admin-login.html" class="nav-link active">لوحة الإدارة</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card auth-card">
+      <h1 class="section-title" style="margin-bottom: 0.4rem;">تسجيل دخول الإدارة</h1>
+      <p style="margin: 0 0 1.25rem; color: var(--text-muted); font-size: 0.94rem;">
+        أدخل كلمة مرور المدير للوصول إلى لوحة إدارة الفعاليات والمسجلين.
+      </p>
+
+      <div id="login-alert" class="alert hidden" role="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="password" class="form-label">كلمة المرور</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-control"
+            placeholder="أدخل كلمة مرور الإدارة"
+            required
+          />
+        </div>
+
+        <button type="submit" id="login-btn" class="btn btn-primary btn-block">
+          دخول
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">منصة حاضر لإدارة الفعاليات &copy; 2026</div>
+  </footer>
+
+  <script src="/js/utils.js"></script>
+  <script src="/js/admin-login.js"></script>
+</body>
+</html>

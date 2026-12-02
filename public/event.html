@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاضر | تفاصيل الفعالية</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">ح</span>
+        <span>
+          <strong class="brand-title">حاضر</strong>
+          <span class="brand-subtitle">منصة إدارة الفعاليات والتسجيل</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="/" class="nav-link">الفعاليات القادمة</a>
+        <a href="/admin-login.html" class="nav-link">لوحة الإدارة</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <a href="/" class="breadcrumb">&rarr; العودة إلى الفعاليات القادمة</a>
+
+    <div id="page-alert" class="alert hidden" role="alert"></div>
+    <div id="loading-box" class="loading-state">جاري تحميل تفاصيل الفعالية...</div>
+
+    <div id="event-layout" class="details-layout hidden">
+      <section class="card">
+        <h1 id="event-name" class="event-card-title"></h1>
+        <ul class="event-meta">
+          <li>
+            <span class="meta-label">التاريخ والوقت:</span>
+            <span id="event-date"></span>
+          </li>
+          <li>
+            <span class="meta-label">الموقع:</span>
+            <span id="event-location"></span>
+          </li>
+        </ul>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-box-label">السعة الإجمالية</span>
+            <span id="event-capacity" class="stat-box-value">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box-label">المقاعد المتاحة</span>
+            <span id="event-available" class="stat-box-value">0</span>
+          </div>
+        </div>
+
+        <div class="event-description" id="event-description"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title" style="margin-bottom: 1rem;">التسجيل في الفعالية</h2>
+        <div id="reg-status-message" class="alert alert-warning hidden"></div>
+        <div id="form-alert" class="alert hidden" role="alert"></div>
+
+        <form id="registration-form" novalidate>
+          <div class="form-group">
+            <label for="fullName" class="form-label">الاسم الكامل</label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              class="form-control"
+              placeholder="مثال: أحمد محمد"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="form-label">البريد الإلكتروني</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-control"
+              placeholder="example@domain.com"
+              dir="ltr"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="mobile" class="form-label">رقم الجوال</label>
+            <input
+              type="tel"
+              id="mobile"
+              name="mobile"
+              class="form-control"
+              placeholder="01012345678"
+              dir="ltr"
+              required
+            />
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-block">
+            تأكيد التسجيل
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">منصة حاضر لإدارة الفعاليات &copy; 2026</div>
+  </footer>
+
+  <script src="/js/utils.js"></script>
+  <script src="/js/event.js"></script>
+</body>
+</html>
